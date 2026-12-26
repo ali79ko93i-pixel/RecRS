@@ -1,18 +1,22 @@
-[workspace]
-resolver = "2"
-members = [
-    "crates/core",
-    "crates/gui",
-]
-
-[workspace.package]
-version = "1.2.0"
+[package]
+name = "recrs"
+version = "2.0.0"
 edition = "2021"
 license = "MIT"
 authors = ["RecRS"]
 
-[workspace.dependencies]
+[[bin]]
+name = "RecRS"
+path = "src/main.rs"
+
+[dependencies]
 anyhow = "1.0"
 eframe = "0.29"
 rfd = "0.15"
-rec-core = { path = "crates/core" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-capture = "2.0.1"
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
